@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinking Circle</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+            padding: 5px;
+            border: 5px solid black;
+            display: inline-block;
+        }
+
+        .circle {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            border: 1px solid black;
+            margin: 5px;
+        }
+
+        .red {
+            background-color: red;
+        }
+
+        .white {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="circle red" id="one"></div>
+        <div class="circle" id="two"></div>
+        <div class="circle" id="three"></div>
+    </div>
+
+    <script>
+        const circle = document.getElementById("one");
+        let isRed = true;
+
+        setInterval(() => {
+            if (isRed) {
+                circle.classList.remove("red");
+                circle.classList.add("white");
+            } else {
+                circle.classList.remove("white");
+                circle.classList.add("red");
+            }
+            isRed = !isRed;
+        }, 2000);
+    </script>
+</body>
+</html>
