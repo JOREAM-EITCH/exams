@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+     <h3 id="heading">Default Heading</h3>
+  <p id="paragraph">Default paragraph text.</p>
+
+  <input type="text" id="newHeading" placeholder="Enter new heading">
+  <input type="text" id="newParagraph" placeholder="Enter new paragraph">
+  <button id="updateBtn">Update Content</button>
+
+  <script>
+    // Get elements from the DOM
+    const heading = document.getElementById('heading');
+    const paragraph = document.getElementById('paragraph');
+    const newHeadingInput = document.getElementById('newHeading');
+    const newParagraphInput = document.getElementById('newParagraph');
+    const updateBtn = document.getElementById('updateBtn');
+
+    // Add event listener to button
+    updateBtn.addEventListener('click', () => {
+      // Update content based on user input
+      heading.textContent = newHeadingInput.value || heading.textContent;
+      paragraph.textContent = newParagraphInput.value || paragraph.textContent;
+    });
+    </script>
+</body>
+</html>
